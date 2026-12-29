@@ -156,7 +156,18 @@ main{position:relative}
 @media(max-width:600px){
   .ptitle{left:3%}
   .np-panel{left:0;right:0;bottom:0;width:auto;border-radius:0;border-width:1px 0 0}
-  .np-video{width:100%;height:auto;aspect-ratio:16/9;min-height:200px}
+  /* phones: the panel low, the video a 200 x 200 square at the left (YouTube's smallest visible player), the song and
+     the buttons beside it */
+  .np-panel{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:8px;align-items:start;padding:8px}
+  .np-video,.np-art{grid-column:1;grid-row:1/span 4;width:200px;height:200px;margin:0;aspect-ratio:auto}
+  .np-art{object-fit:cover}
+  .np,.np-ctl,.np-msg,.np-yt{grid-column:2;min-width:0}
+  .np{margin:0 0 6px;padding:6px 8px 6px 12px}
+  .np-band{font-size:16px;overflow-wrap:anywhere}.np-song{font-size:14px}.np-album{font-size:12px}
+  .np-ctl{flex-wrap:wrap;gap:6px}
+  .np-ctl button{min-height:34px;padding:4px 10px}
+  .np-vol{order:3;flex:1 1 100%;font-size:12px}
+  .np-yt{margin-top:4px}
 }
 
 .hero-low{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 30px;align-items:center;padding:0 var(--pad) 18px;margin-top:-10px}
