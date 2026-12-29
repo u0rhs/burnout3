@@ -262,9 +262,9 @@
 
   // THE 2005 ORIGINAL: the old website's minute of "Just Tonight..." (from our own server) with our intro timed to it.
   // Nothing is asked of that server before the press; no panel; at its end, silence. It and the radio stop each other.
-  const S = { au: null, waitT: null, msg: '' , msgT: null };
+  const S = { au: null, waitT: null, msg: '', msgT: null, loading: false };
   const stopSnippet = () => {
-    clearTimeout(S.waitT);
+    clearTimeout(S.waitT); S.loading = false;
     if (S.au) { S.au.pause(); S.au.removeAttribute('src'); S.au.load(); S.au = null; }
     endIntro(); labels();
   };
@@ -274,16 +274,17 @@
     clearTimeout(S.msgT); S.msg = '';
     const au = S.au = new Audio(); au.preload = 'none';
     let started = false;
-    const fail = () => {   // no answer in 3 s, or an error: a word on the button for a moment
+    const fail = () => {   // no answer in 10 s, or an error: a word on the button for a moment
       if (started || S.au !== au) return;
       stopSnippet(); S.msg = 'Not available right now'; labels();
       S.msgT = setTimeout(() => { S.msg = ''; labels(); }, 3000);
     };
-    au.addEventListener('playing', () => { if (!started) { started = true; clearTimeout(S.waitT); syncIntro(au.currentTime); } });
+    au.addEventListener('playing', () => { if (!started) { started = true; S.loading = false; clearTimeout(S.waitT); labels(); syncIntro(au.currentTime); } });
     au.addEventListener('ended', () => { if (S.au === au) stopSnippet(); });
     au.addEventListener('error', fail);
     au.src = href;
-    S.waitT = setTimeout(fail, 3000);
+    S.loading = true;   // "Loading..." on the button until it really plays (a slow line: up to 10 s)
+    S.waitT = setTimeout(fail, 10000);
     au.play().catch(fail);
     labels();
   };
@@ -295,7 +296,7 @@
       b.setAttribute('aria-pressed', S.au || M.on ? 'true' : 'false');
     });
     $$('[data-snippet]').forEach(b => {
-      b.querySelector('.sn-label').textContent = S.msg || (S.au ? 'Stop' : '2005 original');
+      b.querySelector('.sn-label').textContent = S.msg || (S.au ? (S.loading ? 'Loading...' : 'Stop') : '2005 original');
       b.setAttribute('aria-pressed', S.au ? 'true' : 'false');
     });
   }
@@ -310,6 +311,15 @@
     if (FILE) return;   // a page opened as a file: the music buttons stay plain links
     e.preventDefault();
     if (t.matches('[data-music]')) pressMusic(); else pressSnippet(t.href);
+  });
+
+  // the music buttons are links acting as buttons: Space presses them too (once a press, and the page does not scroll)
+  document.addEventListener('keydown', e => {
+    if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target.closest && e.target.closest('[data-music],[data-snippet]');
+    if (!t || FILE) return;
+    e.preventDefault();
+    if (!e.repeat) t.click();
   });
 
   // ---------------------------------------------------------------------------------------------- our pages, swapped
