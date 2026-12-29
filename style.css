@@ -230,6 +230,8 @@ h2.bar{font-size:clamp(22px,2.4vw,28px);margin:18px 0 16px;padding:11px 18px 10p
 .fboxes .fb-wide{grid-column:1/-1}
 .fboxes .fb-wide img{aspect-ratio:1280/534}
 @media(max-width:700px){.fboxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cars{padding:0 var(--pad) 22px}.cars .fboxes{margin-top:14px}.cars p{margin:10px 0 0}
+@media(max-width:700px){.cars .fboxes{grid-template-columns:1fr}}
 .inner-grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:0}
 .inner-grid.solo{grid-template-columns:minmax(0,1fr)}
 .copy{padding:26px var(--pad) 30px;font-size:16px}
@@ -370,7 +372,7 @@ dialog::backdrop{background:radial-gradient(ellipse at 50% 40%,#3c4658cc,#0b0f18
 }
 @media(max-width:600px){
   .topline{flex-direction:column;align-items:flex-start;gap:0;padding-top:6px}
-  .band{height:78px}
+  .band{height:78px;aspect-ratio:auto;overflow:hidden}   /* (with its 2360:234 shape and this height it was 787 px wide: the page scrolled sideways) */
   .band-logo{width:128px;top:6px}
   .blocks{grid-template-columns:minmax(0,1fr)}
   .hero-low{padding-top:10px}
