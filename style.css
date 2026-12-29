@@ -203,21 +203,17 @@ h2.bar{font-size:clamp(22px,2.4vw,28px);margin:18px 0 16px;padding:11px 18px 10p
 /* CRASH NAV: radios and labels, so it works with keys and without JavaScript */
 .cn{border:0;margin:0;padding:0}
 .cn-view figure{display:none;margin:0}
-#s1:checked~.cn-view figure:nth-child(1),#s2:checked~.cn-view figure:nth-child(2),#s3:checked~.cn-view figure:nth-child(3),
-#s4:checked~.cn-view figure:nth-child(4),#s5:checked~.cn-view figure:nth-child(5),#s6:checked~.cn-view figure:nth-child(6),#s7:checked~.cn-view figure:nth-child(7){display:block}
+#s1:checked~.cn-view figure:nth-child(1),#s2:checked~.cn-view figure:nth-child(2),#s3:checked~.cn-view figure:nth-child(3),#s4:checked~.cn-view figure:nth-child(4),#s5:checked~.cn-view figure:nth-child(5),#s6:checked~.cn-view figure:nth-child(6),#s7:checked~.cn-view figure:nth-child(7),#s8:checked~.cn-view figure:nth-child(8){display:block}
 .cn-view img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#05070c;border:1px solid var(--steel);box-shadow:0 0 0 3px #fff,0 0 0 4px #9aa1ab,0 8px 24px rgba(20,30,50,.25)}
 .cn-view figcaption{margin:12px 0 0;font:italic 15px var(--text);color:var(--soft)}
-.cn-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px}
+.cn-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:14px}
 .cn-strip label{display:block;cursor:pointer;border:3px solid #fff;outline:1px solid #9aa1ab;background:#000;transition:transform .12s}
 .cn-strip img{aspect-ratio:16/9;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.35) brightness(1.08)}
 .cn-strip label:hover{transform:translateY(-2px)}
 .cn-strip label:hover img{filter:grayscale(.3)}
-#s1:checked~.cn-strip label[for=s1],#s2:checked~.cn-strip label[for=s2],#s3:checked~.cn-strip label[for=s3],
-#s4:checked~.cn-strip label[for=s4],#s5:checked~.cn-strip label[for=s5],#s6:checked~.cn-strip label[for=s6],#s7:checked~.cn-strip label[for=s7]{border-color:var(--red);outline-color:var(--red-dk)}
-#s1:checked~.cn-strip label[for=s1] img,#s2:checked~.cn-strip label[for=s2] img,#s3:checked~.cn-strip label[for=s3] img,
-#s4:checked~.cn-strip label[for=s4] img,#s5:checked~.cn-strip label[for=s5] img,#s6:checked~.cn-strip label[for=s6] img,#s7:checked~.cn-strip label[for=s7] img{filter:none}
-#s1:focus-visible~.cn-strip label[for=s1],#s2:focus-visible~.cn-strip label[for=s2],#s3:focus-visible~.cn-strip label[for=s3],
-#s4:focus-visible~.cn-strip label[for=s4],#s5:focus-visible~.cn-strip label[for=s5],#s6:focus-visible~.cn-strip label[for=s6],#s7:focus-visible~.cn-strip label[for=s7]{outline:3px solid #1f6feb;outline-offset:3px}
+#s1:checked~.cn-strip label[for=s1],#s2:checked~.cn-strip label[for=s2],#s3:checked~.cn-strip label[for=s3],#s4:checked~.cn-strip label[for=s4],#s5:checked~.cn-strip label[for=s5],#s6:checked~.cn-strip label[for=s6],#s7:checked~.cn-strip label[for=s7],#s8:checked~.cn-strip label[for=s8]{border-color:var(--red);outline-color:var(--red-dk)}
+#s1:checked~.cn-strip label[for=s1] img,#s2:checked~.cn-strip label[for=s2] img,#s3:checked~.cn-strip label[for=s3] img,#s4:checked~.cn-strip label[for=s4] img,#s5:checked~.cn-strip label[for=s5] img,#s6:checked~.cn-strip label[for=s6] img,#s7:checked~.cn-strip label[for=s7] img,#s8:checked~.cn-strip label[for=s8] img{filter:none}
+#s1:focus-visible~.cn-strip label[for=s1],#s2:focus-visible~.cn-strip label[for=s2],#s3:focus-visible~.cn-strip label[for=s3],#s4:focus-visible~.cn-strip label[for=s4],#s5:focus-visible~.cn-strip label[for=s5],#s6:focus-visible~.cn-strip label[for=s6],#s7:focus-visible~.cn-strip label[for=s7],#s8:focus-visible~.cn-strip label[for=s8]{outline:3px solid #1f6feb;outline-offset:3px}
 
 /* inner pages: a title in wide red capitals at the end of a thin red bar over a picture strip; the copy; a news column */
 .titlestrip{position:relative;margin:0 0 6px}
@@ -231,6 +227,8 @@ h2.bar{font-size:clamp(22px,2.4vw,28px);margin:18px 0 16px;padding:11px 18px 10p
 .fboxes img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:3px solid var(--red)}
 .fboxes span{display:block;padding:8px 10px;color:var(--teal);font-weight:800;font-size:15px;line-height:1.3}
 .fboxes a:hover span{color:var(--link)}
+.fboxes .fb-wide{grid-column:1/-1}
+.fboxes .fb-wide img{aspect-ratio:1280/534}
 @media(max-width:700px){.fboxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .inner-grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:0}
 .inner-grid.solo{grid-template-columns:minmax(0,1fr)}
