@@ -41,6 +41,11 @@ code{font-size:14px;overflow-wrap:anywhere;background:#0000000d;padding:1px 4px;
 .topline nav a{color:#fff;text-decoration:none;font:600 13px/1 var(--text);padding:10px 9px;min-height:34px;display:inline-flex;align-items:center}
 .topline nav a+a{border-left:1px solid #666}
 .topline nav a:hover{text-decoration:underline}
+/* phones: the main pages as a second row of plain links under the black bar (the menu itself comes after the page) */
+.pages-row{display:none;flex-wrap:wrap;background:#2a2b2f;border-top:1px solid #444;padding:0 var(--pad)}
+.pages-row a{color:#fff;text-decoration:none;font:600 13px/1 var(--text);padding:10px 6px;min-height:36px;display:inline-flex;align-items:center}
+.pages-row a+a{border-left:1px solid #666}
+.pages-row a:hover{text-decoration:underline}
 
 /* the band: the original banner rebuilt at full size; the B3 badge in the round place, over its lower edge */
 .band{position:relative;aspect-ratio:2360/234;background:#5a0703}
@@ -169,7 +174,7 @@ main{position:relative}
 .star-free{position:relative;color:var(--red);font-size:38px;text-shadow:1px 1px 0 var(--red-dk)}
 .star-ver{position:relative;color:#2a1a00;font-size:14px;max-width:7em}
 .lede{margin:0 0 10px;color:var(--soft);font-size:16px}
-.own{background:#fff;border:1px solid #c3c8cf;border-left:5px solid var(--red);padding:10px 14px;font-size:15px;box-shadow:0 2px 8px rgba(30,40,60,.1)}
+.own{align-items:flex-start}.own .diamond{margin-top:2px}.own span{font-size:15px}
 
 /* three narrow columns of small blocks */
 .blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;padding:8px var(--pad) 10px}
@@ -230,8 +235,12 @@ h2.bar{font-size:clamp(22px,2.4vw,28px);margin:18px 0 16px;padding:11px 18px 10p
 .fboxes .fb-wide{grid-column:1/-1}
 .fboxes .fb-wide img{aspect-ratio:1280/534}
 @media(max-width:700px){.fboxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cars{padding:0 var(--pad) 22px}.cars .fboxes{margin-top:14px}.cars p{margin:10px 0 0}
-@media(max-width:700px){.cars .fboxes{grid-template-columns:1fr}}
+.cars{padding:0 var(--pad) 22px}.cars p{margin:10px 0 0}
+.cars-pics{list-style:none;padding:0;margin:14px 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cars-pics img{display:block;border:3px solid #f0c000;outline:1px solid #8a6d00;margin:2px 0 8px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
+.cars-pics span,.cars-more{color:var(--blue-link);font-size:15px;font-weight:600;text-decoration:underline}
+.cars-pics a{text-decoration:none}
+@media(max-width:700px){.cars-pics{grid-template-columns:1fr}}
 .inner-grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:0}
 .inner-grid.solo{grid-template-columns:minmax(0,1fr)}
 .copy{padding:26px var(--pad) 30px;font-size:16px}
@@ -295,7 +304,7 @@ dialog::backdrop{background:radial-gradient(ellipse at 50% 40%,#3c4658cc,#0b0f18
 .links{margin-top:0;margin-bottom:12px;color:#888;font-size:14px}
 .links a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
 .credits,.legal{max-width:92ch}
-.legal{font-size:13px;color:#9a9a9a}
+.legal{font-size:14px;color:#c9c9c9}
 /* the thank-you corner: the sentence and the three logos in one block, never apart */
 .thanks{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:14px var(--pad) 14px calc(var(--col) + 10px);padding:14px 16px;
   background:#262527;border:1px solid #444;border-radius:2px}
@@ -360,6 +369,7 @@ dialog::backdrop{background:radial-gradient(ellipse at 50% 40%,#3c4658cc,#0b0f18
   main{order:1}
   .live,.groups-nav,.box-steel,.box-blue{order:2;margin:0 var(--pad) 10px}
   .col-fill{display:none}
+  .pages-row{display:flex}
   .groups-nav{flex-direction:row;flex-wrap:wrap;gap:0 4px;border-top:1px solid #d3d8de;padding-top:8px}
   .gh{flex-basis:100%;font-size:16px;margin-top:8px}
   .foot{padding-left:var(--pad)}
