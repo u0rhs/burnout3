@@ -395,6 +395,8 @@ dialog::backdrop{background:radial-gradient(ellipse at 50% 40%,#3c4658cc,#0b0f18
   .topline{flex-direction:column;align-items:flex-start;gap:0;padding-top:6px}
   .band{height:78px;aspect-ratio:auto;overflow:hidden}   /* (with its 2360:234 shape and this height it was 787 px wide: the page scrolled sideways) */
   .band-logo{width:128px;top:6px}
+  .band>.badge{left:3%;top:3px;width:clamp(58px,18.4vw,72px)}   /* (in per cent of the band it was a third of this on a phone) */
+  .band:not(.band-home)>picture img{object-position:43% 50%}   /* (the logo clear of the badge) */
   .blocks{grid-template-columns:minmax(0,1fr)}
   .hero-low{padding-top:10px}
   .dl{gap:10px 12px}
