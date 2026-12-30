@@ -154,7 +154,6 @@ main{position:relative}
 .np-msg{margin:6px 0 0;font-weight:700;color:#ffd27a}
 @media(prefers-reduced-motion:reduce){.np.in{animation:none}}
 @media(max-width:600px){
-  .ptitle{left:3%}
   .np-panel{left:0;right:0;bottom:0;width:auto;border-radius:0;border-width:1px 0 0}
   /* phones: the panel low, the video a 200 x 200 square at the left (YouTube's smallest visible player), the song and
      the buttons beside it */
@@ -237,6 +236,7 @@ h2.bar{font-size:clamp(22px,2.4vw,28px);margin:18px 0 16px;padding:11px 18px 10p
 .ptitle{position:absolute;left:48%;right:3%;bottom:-14px;margin:0;display:flex;justify-content:flex-end;
   background:linear-gradient(180deg,#fff,#f4f4f4);border:1px solid var(--red);box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .ptitle span{color:var(--red);font:900 clamp(22px,2.6vw,32px)/1 var(--wide);font-style:normal;letter-spacing:.06em;padding:8px 16px 7px;text-shadow:1px 1px 0 #fff}
+@media(max-width:600px){.ptitle{left:auto;max-width:94%}}   /* (as wide as its word: "Screenshots" ran past half a phone's width and the page scrolled sideways) */
 /* Features: picture boxes on top */
 .fboxes{list-style:none;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fboxes a{display:block;text-decoration:none;background:#fff;border:1px solid #c3c8cf;box-shadow:0 2px 6px rgba(30,40,60,.12)}
